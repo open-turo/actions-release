@@ -52,6 +52,9 @@ runs:
       with:
         fetch-depth: 0
         ref: ${{ steps.source-vars.outputs.branch }}
+        # Callers may have installed dependencies already; the default `git clean -ffdx` would delete node_modules
+        # before their post-step cache save, which then stores an empty cache.
+        clean: false
 
     - name: Setup tools
       uses: open-turo/action-setup-tools@v3
